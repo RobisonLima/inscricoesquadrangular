@@ -354,3 +354,35 @@ a {
     width: 100%; aspect-ratio: 16 / 9;
     object-fit: cover !important; object-position: center;
 }
+
+/* Navegação compacta e correções de largura (inclusive Safari/iOS). */
+.header-left {display:flex;align-items:center;gap:16px;min-width:0;flex-wrap:wrap}
+.brand {color:white;text-decoration:none;flex-shrink:0}
+.account {display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.account small {overflow-wrap:anywhere;font-size:.8rem;min-width:0}
+.account a {color:white;text-decoration:none;font-weight:700;font-size:.8rem;padding:7px 10px;border-radius:6px}
+.account button {padding:6px 10px;font-size:.8rem}
+nav a {padding:7px 9px;border-radius:6px}
+nav a.active,.account a.active {background:#f4d34f;color:#10243f}
+main,.panel,form,.formgrid,.formgrid>div,.fieldrow,fieldset,label {min-width:0;max-width:100%}
+.formgrid {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+input,select,textarea {display:block;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+input[type=checkbox] {display:inline-block;width:auto}
+input[type=date] {-webkit-appearance:none;appearance:none;min-width:0;width:100%;max-width:100%;min-height:46px;text-align:left}
+input[type=date]::-webkit-date-and-time-value {text-align:left;min-width:0}
+.payment {border:1px solid var(--line);border-radius:10px;padding:14px;margin:18px 0;min-inline-size:0}
+.payment legend {font-weight:750;padding:0 8px}
+[hidden] {display:none !important}
+@media(max-width:749px){
+ header {padding:10px 14px;gap:8px;align-items:flex-start}
+ .header-left {width:100%;gap:8px;justify-content:space-between}
+ .account {flex:1;justify-content:flex-start;min-width:0}
+ .account small {max-width:100%}
+ nav {width:100%;gap:3px;flex-wrap:wrap}
+ nav a {font-size:.75rem;padding:6px 8px}
+ .brand {font-size:.85rem}
+ .stripe {width:80px}
+ .formgrid {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ input,select,textarea {font-size:16px}
+ main {padding:16px 12px}
+}
