@@ -339,3 +339,18 @@ a {
     .hero > img, .hero.hero-art > img { max-height: 320px; }
     .cover { max-height: 360px; }
 }
+
+/* Preenchimento integral dos quadros: use artes 16:9 e 1:1. */
+.hero > img, .hero.hero-art > img {
+    display: block; width: 100%; height: auto !important;
+    aspect-ratio: 16 / 9; max-height: none !important;
+    object-fit: cover !important; object-position: center;
+}
+.event img {
+    display: block; width: 100%; height: auto !important;
+    aspect-ratio: 1 / 1; object-fit: cover !important; object-position: center;
+}
+.photos img {
+    width: 100%; aspect-ratio: 16 / 9;
+    object-fit: cover !important; object-position: center;
+}
