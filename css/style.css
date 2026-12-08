@@ -386,3 +386,31 @@ input[type=date]::-webkit-date-and-time-value {text-align:left;min-width:0}
  input,select,textarea {font-size:16px}
  main {padding:16px 12px}
 }
+
+/* V7.1 — Conta no canto direito somente em celulares. */
+@media (max-width: 749px) {
+    .header-left {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+    }
+    .header-left .brand { min-width: 0; }
+    .header-left .account {
+        justify-content: flex-end;
+        justify-self: end;
+        text-align: right;
+        gap: 6px;
+        max-width: 145px;
+    }
+    .header-left .account a {
+        border: 1px solid rgba(255,255,255,.5);
+        padding: 9px 13px;
+        border-radius: 8px;
+        white-space: nowrap;
+    }
+    .header-left .account small {
+        width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
