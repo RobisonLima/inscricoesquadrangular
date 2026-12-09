@@ -442,3 +442,4 @@ body[data-page="admin"] #menu nav small {overflow-wrap:anywhere;max-width:100%}
 .event-registration-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:16px 0;}
 .event-registration-actions #start{margin-left:auto;max-width:100%;}
 @media(max-width:480px){.event-registration-actions{gap:12px;}.event-registration-actions #start{margin-left:auto;}}
+.event-location{margin:12px 0;white-space:pre-line;overflow-wrap:anywhere}.event-location a{display:inline-block;margin-left:8px}.field-order{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.field-order label{margin:0;min-width:75px}.field-order strong{flex:1}.formgrid>.payment{grid-column:1/-1;min-width:0}
