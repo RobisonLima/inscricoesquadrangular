@@ -18,7 +18,18 @@ const DB=(()=>{
   set('events',get('events').map(e=>({...e,paymentEnabled:true,fields:e.fields.filter(f=>!(f.type==='data' && f.label.trim().toLocaleLowerCase('pt-BR')==='data do pagamento'))})));
   localStorage.setItem(prefix+'payment_v1','1');
  }
+ // Datas opcionais: eventos antigos permanecem intactos.
+ const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toUpperCase();
+ const identity=(values,kind)=>values.find(v=>kind==='cpf'?/\bCPF\b/.test(norm(v.label)): /^(NOME|NOME COMPLETO|NOME DO PARTICIPANTE|NOME DO INSCRITO)$/.test(norm(v.label)))?.value||'';
+ const duplicate=r=>get('registrations').some(old=>{
+  if(old.eventId!==r.eventId)return false;
+  const a=identity(r.values,'cpf').replace(/\D/g,''),b=identity(old.values,'cpf').replace(/\D/g,'');
+  if(a&&b)return a===b;
+  const n=norm(identity(r.values,'name'));return !!n&&n===norm(identity(old.values,'name'));
+ });
+ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const isOpen=e=>!!e?.open&&(!e.deadline||today()<=e.deadline);
  // Autenticação exclusivamente administrativa, simulada. Na versão final,
  // validar no servidor e usar sessão segura e password_hash/password_verify.
- return {id,events:()=>get('events'),saveEvent(e){let a=get('events');if(e.featured)a=a.map(x=>({...x,featured:false}));set('events',[...a.filter(x=>x.id!==e.id),e])},deleteEvent(id){set('events',get('events').filter(e=>e.id!==id))},registrations:()=>get('registrations'),register(r){set('registrations',[...get('registrations'),{...r,id:id(),created:new Date().toISOString()}])},session:()=>get('session',null),logout:()=>localStorage.removeItem(prefix+'session'),async login(email,password){if(email.toLowerCase()!=='admin@teste.com'||password!=='123456')throw Error('E-mail ou senha administrativa inválidos.');set('session',{email:email.toLowerCase(),admin:true})}};
+ return {id,isOpen,duplicate,lookup(name,phone){return get('registrations').filter(r=>norm(identity(r.values,'name'))===norm(name)&&r.values.some(v=>(v.type==='telefone'||/^(TELEFONE|CELULAR|WHATSAPP)$/.test(norm(v.label)))&&String(v.value).replace(/\D/g,'')===phone));},events:()=>get('events'),saveEvent(e){let a=get('events');if(e.featured)a=a.map(x=>({...x,featured:false}));set('events',[...a.filter(x=>x.id!==e.id),e])},deleteEvent(id){set('events',get('events').filter(e=>e.id!==id))},registrations:()=>get('registrations'),register(r){if(!isOpen(get('events').find(e=>e.id===r.eventId)))throw Object.assign(Error('Prazo de inscrições encerradas'),{code:'CLOSED'});if(duplicate(r))throw Object.assign(Error('Inscrição duplicada'),{code:'DUPLICATE'});set('registrations',[...get('registrations'),{...r,id:id(),created:new Date().toISOString()}])},session:()=>get('session',null),logout:()=>localStorage.removeItem(prefix+'session'),async login(email,password){if(email.toLowerCase()!=='admin@teste.com'||password!=='123456')throw Error('E-mail ou senha administrativa inválidos.');set('session',{email:email.toLowerCase(),admin:true})}};
 })();
