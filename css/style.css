@@ -414,3 +414,8 @@ input[type=date]::-webkit-date-and-time-value {text-align:left;min-width:0}
         overflow-wrap: anywhere;
     }
 }
+
+/* V8: menu público sem conta; administração independente. */
+body[data-page="admin"] #menu nav {align-items:center;flex-wrap:wrap;gap:10px}
+body[data-page="admin"] #menu nav small {overflow-wrap:anywhere;max-width:100%}
+@media(max-width:749px){#menu .header-left{display:flex;width:100%}body[data-page="admin"] #menu nav{font-size:.8rem}}
