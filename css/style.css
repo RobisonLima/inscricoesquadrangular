@@ -434,3 +434,6 @@ body[data-page="admin"] #menu nav small {overflow-wrap:anywhere;max-width:100%}
 .registration-success details{text-align:left;margin:20px auto;max-width:520px;border-top:1px solid #dce3ea;padding-top:12px}
 .registration-success summary{cursor:pointer;font-weight:700}
 .registration-success .btn{display:inline-block;max-width:100%;white-space:normal}
+
+.capacity-summary{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0;padding:12px;border:1px solid #dbe2eb;border-radius:8px}.capacity-summary progress{width:100%;accent-color:#367ac5}.capacity-summary span{overflow-wrap:anywhere}#capacityfields[hidden]{display:none!important}
+.checked-in{background:#e5f5e9!important;color:#176638;border-color:#8cc9a0!important}.hero+.hero{margin-top:18px}#qrreader{max-width:480px;margin:12px auto}#ticketqr{display:flex;justify-content:center;margin:16px auto}.capacity-summary{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.capacity-summary progress{width:100%}
