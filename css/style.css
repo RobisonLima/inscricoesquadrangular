@@ -437,3 +437,8 @@ body[data-page="admin"] #menu nav small {overflow-wrap:anywhere;max-width:100%}
 
 .capacity-summary{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0;padding:12px;border:1px solid #dbe2eb;border-radius:8px}.capacity-summary progress{width:100%;accent-color:#367ac5}.capacity-summary span{overflow-wrap:anywhere}#capacityfields[hidden]{display:none!important}
 .checked-in{background:#e5f5e9!important;color:#176638;border-color:#8cc9a0!important}.hero+.hero{margin-top:18px}#qrreader{max-width:480px;margin:12px auto}#ticketqr{display:flex;justify-content:center;margin:16px auto}.capacity-summary{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.capacity-summary progress{width:100%}
+
+/* Alinhamento da data e do botão na página do evento */
+.event-registration-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:16px 0;}
+.event-registration-actions #start{margin-left:auto;max-width:100%;}
+@media(max-width:480px){.event-registration-actions{gap:12px;}.event-registration-actions #start{margin-left:auto;}}
