@@ -419,3 +419,18 @@ input[type=date]::-webkit-date-and-time-value {text-align:left;min-width:0}
 body[data-page="admin"] #menu nav {align-items:center;flex-wrap:wrap;gap:10px}
 body[data-page="admin"] #menu nav small {overflow-wrap:anywhere;max-width:100%}
 @media(max-width:749px){#menu .header-left{display:flex;width:100%}body[data-page="admin"] #menu nav{font-size:.8rem}}
+/* V9: datas e avisos */
+.event-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.event-date{font-size:.85rem;font-weight:700;display:inline-block;white-space:normal;color:#183c60}
+.hero .event-date{color:#f4d34f}
+.notice{text-align:center;margin-top:1rem}
+.notice p{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* V9.1: confirmação de inscrição */
+.registration-success{padding:clamp(20px,5vw,48px);scroll-margin-top:160px;overflow-wrap:anywhere}
+.registration-success .confirmation-icon{display:grid;place-items:center;margin:0 auto 16px;width:76px;height:76px;border-radius:50%;background:#e5f5e9;color:#21834b;font-size:42px;font-weight:700}
+.registration-success h2{font-size:2rem;color:#21834b;margin:0 0 12px}
+.registration-success h3{font-size:1.4rem;color:#10243b;margin:12px 0}
+.registration-success details{text-align:left;margin:20px auto;max-width:520px;border-top:1px solid #dce3ea;padding-top:12px}
+.registration-success summary{cursor:pointer;font-weight:700}
+.registration-success .btn{display:inline-block;max-width:100%;white-space:normal}
